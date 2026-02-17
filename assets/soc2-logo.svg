@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" role="img" aria-label="SOC2 logo">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#5d96ff"/>
+      <stop offset="1" stop-color="#4cf4d1"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="216" height="86" rx="16" fill="#0f1d49" stroke="#93b5ff" stroke-opacity="0.4"/>
+  <circle cx="42" cy="45" r="20" fill="url(#g1)"/>
+  <text x="70" y="52" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#eaf2ff">SOC2</text>
+</svg>
