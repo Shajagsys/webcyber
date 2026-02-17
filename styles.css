@@ -32,7 +32,7 @@ body {
   height: 30rem;
   border-radius: 50%;
   filter: blur(90px);
-  z-index: -1;
+  z-index: -2;
   opacity: 0.35;
   animation: float 10s ease-in-out infinite;
 }
@@ -47,6 +47,17 @@ body {
   right: -10rem;
   bottom: -10rem;
   background: #2ac9ad;
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image: linear-gradient(rgba(156, 192, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 192, 255, 0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  animation: drift 24s linear infinite;
 }
 
 .container {
@@ -164,6 +175,11 @@ li {
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -208,10 +224,16 @@ li {
   background: linear-gradient(180deg, rgba(10, 18, 45, 0.3), rgba(10, 18, 45, 0.68));
 }
 
+.section-accent-strong {
+  background: linear-gradient(180deg, rgba(11, 20, 52, 0.5), rgba(8, 14, 36, 0.75));
+}
+
 .menu-grid,
 .industry-grid,
 .resource-layout,
-.blog-grid {
+.blog-grid,
+.testimonial-grid,
+.faq-grid {
   display: grid;
   gap: 1rem;
 }
@@ -228,7 +250,9 @@ li {
 .info-card,
 .blog-card,
 .stats-card,
-form {
+.quote-card,
+form,
+.cert-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -237,8 +261,23 @@ form {
 
 .menu-card,
 .info-card,
-.blog-card {
+.blog-card,
+.quote-card {
   padding: 1.2rem;
+}
+
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.09) 50%, transparent 80%);
+  transform: translateX(-120%);
+  animation: shimmer 6s linear infinite;
 }
 
 .menu-card h4 {
@@ -246,11 +285,10 @@ form {
   color: #9ec1ff;
 }
 
-.industry-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.resource-layout {
+.industry-grid,
+.resource-layout,
+.testimonial-grid,
+.faq-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -298,6 +336,11 @@ form {
   color: #e9f2ff;
 }
 
+.quote-card h4 {
+  margin: 0;
+  color: #9ec2ff;
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -339,6 +382,30 @@ textarea:focus {
   padding: 1.2rem 0;
 }
 
+.cert-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.cert-logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cert-card {
+  padding: 1rem;
+  text-align: center;
+}
+
+.cert-card img {
+  max-width: 100%;
+  height: auto;
+}
+
 .footer-row {
   display: flex;
   justify-content: space-between;
@@ -372,6 +439,24 @@ textarea:focus {
   }
 }
 
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(50px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-metrics,
   .menu-grid,
@@ -379,8 +464,12 @@ textarea:focus {
   .industry-grid,
   .resource-layout,
   .blog-grid,
+  .testimonial-grid,
+  .faq-grid,
   .company-layout,
-  .contact-layout {
+  .contact-layout,
+  .cert-footer,
+  .cert-logos {
     grid-template-columns: 1fr;
   }
 
